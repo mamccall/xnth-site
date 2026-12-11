@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xnth — Live Visual Mixer</title>
+<meta name="description" content="Xnth is a high-performance visual instrument for live performance: multi-deck video playback, ISF shaders, audio-reactive modulation, and MIDI control. Coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xnth.io/">
+<meta property="og:site_name" content="Xnth">
+<meta property="og:title" content="Xnth — Live Visual Mixer">
+<meta property="og:description" content="Real-time live visual mixing. Multi-deck video playback, ISF shaders, audio-reactive modulation, and MIDI control. Coming soon.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Xnth — Live Visual Mixer">
+<meta name="twitter:description" content="Real-time live visual mixing. Multi-deck video playback, ISF shaders, audio-reactive modulation, and MIDI control. Coming soon.">
+<meta name="theme-color" content="#07070c">
+<style>
+  :root {
+    --bg: #07070c;
+    --fg: #ececf4;
+    --muted: #9a9ab0;
+    --dim: #6b6b82;
+    --line: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.025);
+    --accent: #8b7cff;
+    --accent2: #3fd8ff;
+    --accent3: #ff5fa8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Ambient background: animated gradient glows + fading grid */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .bg::before {
+    content: "";
+    position: absolute; inset: -20%;
+    background:
+      radial-gradient(closest-side at 22% 28%, rgba(139,124,255,0.22), transparent 70%),
+      radial-gradient(closest-side at 78% 22%, rgba(63,216,255,0.14), transparent 70%),
+      radial-gradient(closest-side at 58% 82%, rgba(255,95,168,0.12), transparent 70%);
+    filter: blur(20px);
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+  .bg::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 0%, transparent 75%);
+  }
+  @keyframes drift {
+    0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+    50%  { transform: translate3d(2%, 2%, 0) scale(1.06); }
+    100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
+  }
+  @media (prefers-reduced-motion: reduce) { .bg::before { animation: none; } }
+
+  .wrap { position: relative; z-index: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 28px 0; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .wordmark {
+    font-size: 1.25rem; font-weight: 700; letter-spacing: 0.32em;
+    background: linear-gradient(90deg, #ffffff, #c9c4ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #cfc9ff;
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid rgba(139,124,255,0.35);
+    background: rgba(139,124,255,0.08);
+  }
+  .badge::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent2); box-shadow: 0 0 8px var(--accent2);
+  }
+
+  main { flex: 1; }
+  .hero { padding: clamp(56px, 12vh, 128px) 0 clamp(48px, 8vh, 88px); text-align: center; }
+  h1 {
+    font-size: clamp(2.4rem, 6.5vw, 4.6rem);
+    font-weight: 650; line-height: 1.05; letter-spacing: -0.03em;
+    background: linear-gradient(180deg, #ffffff 30%, #a9a6c8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub {
+    margin: 24px auto 0; max-width: 640px;
+    font-size: clamp(1.02rem, 1.8vw, 1.2rem); line-height: 1.65; color: var(--muted);
+  }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+    padding-bottom: clamp(56px, 9vh, 96px);
+  }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    position: relative; padding: 28px 26px; border-radius: 16px;
+    border: 1px solid var(--line); background: var(--card);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: border-color .25s ease, transform .25s ease, background .25s ease;
+  }
+  .card:hover { border-color: rgba(139,124,255,0.35); background: rgba(255,255,255,0.04); transform: translateY(-2px); }
+  .icon {
+    width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(135deg, rgba(139,124,255,0.18), rgba(63,216,255,0.08));
+  }
+  .icon svg { width: 20px; height: 20px; stroke: #d6d1ff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .card h2 { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .card p { font-size: 0.96rem; line-height: 1.6; color: var(--muted); }
+
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 22px 0; text-align: center;
+    font-size: 0.82rem; letter-spacing: 0.04em; color: var(--dim);
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="wrap">
+  <div class="brand">
+    <span class="wordmark">XNTH</span>
+    <span class="badge">Coming Soon</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Real-time live visual mixing.</h1>
+    <p class="sub">High-performance visual instrument for live performance — multi-deck video playback, ISF shaders, audio-reactive modulation, and MIDI control.</p>
+  </section>
+
+  <section class="grid" aria-label="Capabilities">
+    <article class="card">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></div>
+      <h2>Multi-Deck Video Engine</h2>
+      <p>Smooth high-resolution playback built for live stage output and multi-display setups.</p>
+    </article>
+    <article class="card">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+      <h2>ISF Shaders &amp; FX</h2>
+      <p>Real-time generative shaders and GPU effects with frame-accurate timing.</p>
+    </article>
+    <article class="card">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h2l2-6 3 12 3-9 2 3h4"/></svg></div>
+      <h2>Audio-Reactive Engine</h2>
+      <p>Built-in beat, BPM, and spectrum analysis driving live visual parameters.</p>
+    </article>
+    <article class="card">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v7M11 5v7M15 5v7M7 12h10"/></svg></div>
+      <h2>MIDI &amp; Live Control</h2>
+      <p>Tactile controller mapping for pads, faders, and real-time performance switching.</p>
+    </article>
+  </section>
+</main>
+
+<footer>© 2026 Xnth</footer>
+</body>
+</html>
