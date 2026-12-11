@@ -9,6 +9,15 @@
   <meta property="og:description" content="A real-time visual synthesizer built to be played like a classic hardware instrument, with live uninterrupted editing, deep patch memory, and a lean native C++ engine." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://xnth.io/" />
+  <meta property="og:image" content="https://xnth.io/assets/xnth-banner.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
+  <meta property="og:image:alt" content="A performer mixing live visuals on Xnth at a concert, with a crowd and a large screen showing a magenta wireframe sphere under purple and gold lights." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Xnth v2 — Real-Time Visual Synthesizer" />
+  <meta name="twitter:description" content="A real-time visual synthesizer built to be played like a classic hardware instrument, with live uninterrupted editing, deep patch memory, and a lean native C++ engine." />
+  <meta name="twitter:image" content="https://xnth.io/assets/xnth-banner.jpg" />
+  <meta name="twitter:image:alt" content="A performer mixing live visuals on Xnth at a concert, with a crowd and a large screen showing a magenta wireframe sphere under purple and gold lights." />
   <style>
     :root {
       --bg: #07070c;
@@ -65,7 +74,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 72px;
+      margin-bottom: 36px;
     }
     .brand {
       display: inline-flex;
@@ -97,6 +106,34 @@
       border: 1px solid rgba(124, 92, 255, 0.32);
       padding: 6px 12px;
       border-radius: 999px;
+    }
+    .banner {
+      position: relative;
+      margin: 0 0 48px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #05050a;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.48),
+        0 0 56px rgba(124, 92, 255, 0.14);
+    }
+    .banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center center;
+    }
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, rgba(7, 7, 12, 0.22), transparent 16%, transparent 78%, rgba(7, 7, 12, 0.55)),
+        radial-gradient(125% 95% at 50% 48%, transparent 58%, rgba(7, 7, 12, 0.42) 100%);
     }
     .hero {
       max-width: 760px;
@@ -192,7 +229,11 @@
     }
     @media (max-width: 680px) {
       main { padding: 36px 20px 36px; }
-      header { margin-bottom: 48px; }
+      header { margin-bottom: 24px; }
+      .banner {
+        margin-bottom: 32px;
+        border-radius: 14px;
+      }
       .summary { padding: 22px 20px; }
       .cards { grid-template-columns: 1fr; }
     }
@@ -214,6 +255,17 @@
         </div>
         <span class="badge">Coming Soon</span>
       </header>
+
+      <figure class="banner">
+        <img
+          src="assets/xnth-banner.jpg"
+          alt="A performer mixing live visuals on Xnth at a concert, with a crowd and a large screen showing a magenta wireframe sphere under purple and gold lights."
+          width="1280"
+          height="720"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
 
       <section class="hero">
         <h1>A real-time visual synthesizer.</h1>
