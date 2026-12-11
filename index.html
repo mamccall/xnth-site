@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Xnth — Live Visual Mixer</title>
-  <meta name="description" content="Xnth is a real-time live visual mixer for Windows — multi-deck video playback, ISF shaders, audio-reactive modulation, and MIDI control." />
-  <meta property="og:title" content="Xnth — Live Visual Mixer" />
-  <meta property="og:description" content="Real-time live visual mixing for performance — multi-deck video playback, ISF shaders, audio-reactive modulation, and MIDI control." />
+  <title>Xnth — Real-Time Visual Synthesizer</title>
+  <meta name="description" content="Xnth is a real-time visual synthesizer built to be played like a hardware instrument — 3D scenes, dual video decks, 2D overlays, audio-reactive shaders, 16 beat-synced modulators, and instant preset recall." />
+  <meta property="og:title" content="Xnth — Real-Time Visual Synthesizer" />
+  <meta property="og:description" content="A real-time visual synthesizer built to be played like a classic hardware instrument, with live uninterrupted editing, deep patch memory, and a lean native C++ engine." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://xnth.io/" />
   <style>
     :root {
       --bg: #07070c;
       --surface: rgba(255, 255, 255, 0.035);
+      --surface-strong: rgba(255, 255, 255, 0.05);
       --border: rgba(255, 255, 255, 0.09);
       --text: #f3f4f8;
-      --muted: #989cb0;
+      --muted: #a2a7bd;
       --accent: #7c5cff;
       --accent-2: #00d4ff;
     }
@@ -64,7 +65,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 84px;
+      margin-bottom: 72px;
     }
     .brand {
       display: inline-flex;
@@ -98,30 +99,55 @@
       border-radius: 999px;
     }
     .hero {
-      max-width: 720px;
-      margin-bottom: 64px;
+      max-width: 760px;
+      margin-bottom: 44px;
     }
     h1 {
       font-size: clamp(2.4rem, 6vw, 4.1rem);
       font-weight: 700;
       line-height: 1.06;
       letter-spacing: -0.03em;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       background: linear-gradient(180deg, #ffffff 35%, #b6bcd6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .lead {
-      font-size: clamp(1.05rem, 2.1vw, 1.24rem);
-      line-height: 1.62;
+      font-size: clamp(1.08rem, 2.2vw, 1.28rem);
+      line-height: 1.58;
       color: var(--muted);
-      max-width: 620px;
+      max-width: 660px;
+    }
+    .summary {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 16px;
+      padding: 30px 32px;
+      margin-bottom: 36px;
+      backdrop-filter: blur(10px);
+    }
+    .summary-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+    }
+    .summary p {
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: #d6dae8;
+    }
+    .summary p + p {
+      margin-top: 16px;
     }
     .cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 72px;
+      margin-bottom: 64px;
     }
     .card {
       background: var(--surface);
@@ -152,7 +178,7 @@
     }
     .card p {
       font-size: 0.95rem;
-      line-height: 1.58;
+      line-height: 1.6;
       color: var(--muted);
     }
     footer {
@@ -166,7 +192,8 @@
     }
     @media (max-width: 680px) {
       main { padding: 36px 20px 36px; }
-      header { margin-bottom: 56px; }
+      header { margin-bottom: 48px; }
+      .summary { padding: 22px 20px; }
       .cards { grid-template-columns: 1fr; }
     }
   </style>
@@ -189,33 +216,50 @@
       </header>
 
       <section class="hero">
-        <h1>Real-time live visual mixing.</h1>
+        <h1>A real-time visual synthesizer.</h1>
         <p class="lead">
-          High-performance visual instrument for live performance — multi-deck video playback,
-          ISF shaders, audio-reactive modulation, and tactile MIDI control.
+          Built to be played like a classic hardware instrument rather than operated like a video editor.
+        </p>
+      </section>
+
+      <section class="summary" aria-label="About Xnth">
+        <div class="summary-label">What Xnth Is</div>
+        <p>
+          Where mainstream VJ tools revolve around clip grids, timelines, and stacking effects onto pre-rendered loops,
+          Xnth treats the entire visual engine as a live, patchable synth. Combine 3D scenes, dual video decks, 2D overlays,
+          and audio-reactive shaders, then bring them to life with 16 beat-synced wave modulators, phase and multiplier controls,
+          ADSR-style overlay envelopes, and direct MIDI or keyboard playability — sculpting motion, geometry, lighting, blend modes,
+          and camera movement directly in time with the music.
+        </p>
+        <p>
+          Everything is designed for live, uninterrupted flow. Drop into the 2D or 3D editor mid-set to tweak a layer's modifiers,
+          re-route a modulator, or spin up a fresh scene variation without ever stopping the output. Its preset system works like
+          patch memory on an old-school synth: each environment holds 200 3D scenes, 300 2D overlays across 10 banks, and instant
+          single-key combos that snapshot and recall the entire state at once — all powered by a lean, native C++ engine built for
+          immediate tactile response.
         </p>
       </section>
 
       <section class="cards" aria-label="Core capabilities">
         <article class="card">
-          <div class="card-kicker">Playback</div>
-          <h2>Multi-Deck Video Engine</h2>
-          <p>Smooth high-resolution playback built for live stage output, rapid clip switching, and multi-display setups.</p>
+          <div class="card-kicker">Synthesis</div>
+          <h2>Patchable Visual Engine</h2>
+          <p>Layer 3D scenes, dual video decks, 2D overlays, and audio-reactive shaders driven by 16 beat-synced wave modulators and ADSR-style envelopes.</p>
         </article>
         <article class="card">
-          <div class="card-kicker">Graphics</div>
-          <h2>ISF Shaders &amp; FX</h2>
-          <p>Real-time generative shaders and GPU effects chains with frame-accurate timing and live parameter control.</p>
+          <div class="card-kicker">Live Flow</div>
+          <h2>Uninterrupted Runtime Editing</h2>
+          <p>Enter the 2D or 3D editor mid-set to adjust modifiers, re-route modulators, or duplicate scenes into new variations without stopping output.</p>
         </article>
         <article class="card">
-          <div class="card-kicker">Sync</div>
-          <h2>Audio-Reactive Engine</h2>
-          <p>Built-in beat, BPM, and spectrum analysis driving live visual parameters in lockstep with the room.</p>
+          <div class="card-kicker">Patch Memory</div>
+          <h2>Deep Preset Architecture</h2>
+          <p>Store 200 3D scenes and 300 2D overlays across 10 banks per environment, with single-key combos that recall the entire state at once.</p>
         </article>
         <article class="card">
-          <div class="card-kicker">Control</div>
-          <h2>MIDI &amp; Live Control</h2>
-          <p>Responsive controller mapping for pads, faders, aftertouch, and instant performance switching.</p>
+          <div class="card-kicker">Performance</div>
+          <h2>Native C++ &amp; Tactile Control</h2>
+          <p>A lean, native C++ performance engine built for immediate MIDI and keyboard playability so live visuals feel as responsive as the sound.</p>
         </article>
       </section>
     </div>
