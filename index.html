@@ -9,9 +9,15 @@
   <meta property="og:description" content="A real-time visual synthesizer built to be played like a classic hardware instrument, with live uninterrupted editing, deep patch memory, and a lean native C++ engine." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://xnth.io/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://xnth.io/assets/xnth-banner.jpg" />
+  <meta property="og:image:width" content="978" />
+  <meta property="og:image:height" content="322" />
+  <meta property="og:image:alt" content="X•NTH wordmark with a cyan-to-magenta prism dot on a dark background." />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Xnth™ v2 — Real-Time Visual Synthesizer" />
   <meta name="twitter:description" content="A real-time visual synthesizer built to be played like a classic hardware instrument, with live uninterrupted editing, deep patch memory, and a lean native C++ engine." />
+  <meta name="twitter:image" content="https://xnth.io/assets/xnth-banner.jpg" />
+  <meta name="twitter:image:alt" content="X•NTH wordmark with a cyan-to-magenta prism dot on a dark background." />
   <style>
     :root {
       --bg: #07070c;
@@ -68,7 +74,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 64px;
+      margin-bottom: 36px;
     }
     .brand {
       display: inline-flex;
@@ -109,6 +115,29 @@
       border: 1px solid rgba(124, 92, 255, 0.32);
       padding: 6px 12px;
       border-radius: 999px;
+    }
+    .banner {
+      position: relative;
+      margin: 0 0 44px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.38);
+    }
+    .banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 978 / 322;
+      object-fit: contain;
+      object-position: center center;
+    }
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(118% 88% at 50% 50%, transparent 62%, rgba(7, 7, 12, 0.28) 100%);
     }
     .hero {
       max-width: 760px;
@@ -225,7 +254,8 @@
     }
     @media (max-width: 680px) {
       main { padding: 36px 20px 36px; }
-      header { margin-bottom: 40px; }
+      header { margin-bottom: 28px; }
+      .banner { margin-bottom: 32px; border-radius: 12px; }
       .summary { padding: 22px 20px; }
       .cards { grid-template-columns: 1fr; }
       footer {
@@ -252,6 +282,17 @@
         </div>
         <span class="badge">Coming Soon</span>
       </header>
+
+      <figure class="banner">
+        <img
+          src="assets/xnth-banner.jpg"
+          alt="X•NTH wordmark with a cyan-to-magenta prism dot on a dark background."
+          width="978"
+          height="322"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
 
       <section class="hero">
         <h1>Real-time visual synthesizer.</h1>
